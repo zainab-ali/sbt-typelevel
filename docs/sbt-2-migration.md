@@ -2,6 +2,10 @@
 
 This branch of sbt-typelevel supports SBT 2.x. Follow these steps to upgrade your project.
 
+## Decide to only support JDK 17+
+
+SBT 2 requires JDK 17+ to run. By using it, you must drop support of older JDKs. For more information, please participate in [the TSC discussion](https://github.com/typelevel/tsc/issues/215).
+
 ## Publish a local snapshot
 
 sbt-typelevel is not yet published. You will need to publish it locally.
