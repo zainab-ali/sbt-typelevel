@@ -110,6 +110,7 @@ Run the following tasks:
  - `tlSite` and `tlSitePreview`, if using `sbt-typelevel-site`
  - `tlReleaseLocal` and `tlRelease`
  - `prePR`
+ - `doc`
  
 ## Make a PR to run GitHub Actions workflows
 
