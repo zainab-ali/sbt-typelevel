@@ -189,6 +189,10 @@ jobs:
         shell: bash
         run: sbt --client 'project ${{ matrix.project }}; ++ ${{ matrix.scala }}; doc'
 
+      - name: sbt scripted tests
+        shell: bash
+        run: sbt --client 'project ${{ matrix.project }}; ++ ${{ matrix.scala }}; scripted'
+
       - shell: bash
         working-directory: project
         run: pwd

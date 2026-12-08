@@ -40,6 +40,10 @@ ThisBuild / githubWorkflowPublishTimeoutMinutes := Some(45)
 ThisBuild / githubWorkflowPublishNeeds += "validate-steward"
 
 ThisBuild / githubWorkflowBuild ++= Seq(
+  WorkflowStep.Sbt(
+    List("scripted"),
+    name = Some("sbt scripted tests")
+  ),
   WorkflowStep.Run(
     List("pwd"),
     workingDirectory = Some("project")
@@ -291,6 +295,16 @@ lazy val core = project
   .dependsOn(
     ciRelease,
     settings
+  )
+  .settings(
+    scriptedLaunchOpts ++= Seq("-Xmx1024M", "-Dplugin.version=" + version.value),
+    scriptedBufferLog := false,
+    scriptedSbt := {
+      scalaBinaryVersion.value match {
+        case "2.12" => "1.13.1"
+        case _ => (pluginCrossBuild / sbtVersion).value
+      }
+    }
   )
 
 lazy val site = project
